@@ -1,179 +1,383 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Computer Science Student</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-focus: #facc15;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 24px 16px;
-      display: flex;
-      justify-content: center;
-    }
-
-    main {
-      max-width: 720px;
-      width: 100%;
-    }
-
-    header {
-      margin-bottom: 32px;
-      border-bottom: 2px solid #334155;
-      padding-bottom: 16px;
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-    }
-
-    section {
-      background-color: var(--card-bg);
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 24px;
-      border: 1px solid #334155;
-    }
-
-    h2 {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-      color: var(--accent);
-      border-bottom: 1px solid #334155;
-      padding-bottom: 6px;
-    }
-
-    p {
-      margin-bottom: 12px;
-    }
-
-    ul {
-      list-style-position: inside;
-      margin-bottom: 12px;
-    }
-
-    li {
-      margin-bottom: 6px;
-    }
-
-    .status-badge {
-      display: inline-block;
-      background-color: #0369a1;
-      color: #e0f2fe;
-      padding: 2px 10px;
-      font-size: 0.85rem;
-      border-radius: 9999px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .skill-tag {
-      background-color: #334155;
-      padding: 6px 12px;
-      border-radius: 4px;
-      font-size: 0.9rem;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    a:focus, button:focus {
-      outline: 3px solid var(--accent-focus);
-      outline-offset: 3px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-top: 32px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alhanouf Turki Gazzaz — AI & Interactive Design Portfolio</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --green: #22c55e;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 20px 36px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: #fff; margin-bottom: 8px; }
+  .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 680px; margin: 0 auto 20px; }
+  nav {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  nav a {
+    background: var(--surface);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  nav a:hover { border-color: var(--accent); text-decoration: none; }
+  main { max-width: 1020px; margin: 0 auto; padding: 32px 20px 64px; }
+  section { margin-bottom: 48px; }
+  h2 {
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  .featured-card { border: 2px solid var(--gold); }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .project-title { font-size: 1.4rem; color: #fff; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag {
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .tag.top { background: rgba(251, 191, 36, 0.2); color: var(--gold); }
+  .btn-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #0f172a;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .btn.play { background: var(--green); color: #052e16; }
+  .btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { opacity: 0.92; text-decoration: none; }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .thumb-box {
+    background: #0b1220;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .thumb-box img, .thumb-box svg { width: 100%; height: 190px; object-fit: cover; display: block; }
+  .thumb-caption { padding: 8px 12px; font-size: 0.82rem; color: var(--muted); background: var(--surface-2); }
+  .pipeline {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--surface-2);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin: 14px 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .case-block h3 { font-size: 1.05rem; color: var(--accent); margin: 14px 0 6px; }
+  .case-block p { color: var(--muted); font-size: 0.96rem; margin-bottom: 10px; }
+  ul.bullets { padding-left: 20px; color: var(--muted); }
+  ul.bullets li { margin-bottom: 10px; }
+  .reflection-text p { margin-bottom: 14px; color: var(--muted); font-size: 0.98rem; }
+  footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 18px; }
+    .project-title { font-size: 1.22rem; }
+  }
+</style>
 </head>
 <body>
 
-  <main>
-    <header>
-      <h1>Alhanouf Turki Gazzaz</h1>
-      <p class="subtitle">Computer Science Student | Alvernia University (Class of 2030)</p>
-    </header>
+<header>
+  <span class="badge">Alvernia University • Class of 2030</span>
+  <h1>Alhanouf Turki Gazzaz</h1>
+  <p class="subtitle">Computer Science & Artificial Intelligence Student | Game Design, Interactive Web Architecture & Responsible AI Workflows</p>
+  <nav aria-label="Portfolio sections">
+    <a href="#featured-game">Featured Game</a>
+    <a href="#projects">AI 101 Projects</a>
+    <a href="#about">About & AI Use</a>
+    <a href="#resume">Resume Bullets</a>
+    <a href="#reflection">Final Reflection</a>
+  </nav>
+</header>
 
-    <section aria-labelledby="about-heading">
-      <h2 id="about-heading">About Me</h2>
-      <p>
-        I am a first-year Computer Science student at Alvernia University aspiring to venture into game development, map architecture, and artificial intelligence. I enjoy hands-on creative problem-solving, detailed spatial layout planning, and leveraging modern digital tools.
+<main>
+
+  <!-- 1. FEATURED GAME PROJECT -->
+  <section id="featured-game">
+    <h2>Featured Project: Playable Browser Game</h2>
+    <article class="card featured-card">
+      <div class="project-header">
+        <div>
+          <span class="tag top">★ Top Featured Project</span>
+          <h3 class="project-title" style="margin-top:6px;">Backyard Toss: Tactical Duel (2D HTML5 Canvas Game)</h3>
+          <div class="tag-row">
+            <span class="tag">HTML5 Canvas</span>
+            <span class="tag">JavaScript Physics</span>
+            <span class="tag">Web Audio API</span>
+            <span class="tag">Gemini Co-Piloted</span>
+          </div>
+        </div>
+        <div class="btn-links">
+          <a class="btn play" href="https://alhanouf246.github.io/backyard-toss-game/" target="_blank" rel="noopener">▶ Play Live Game</a>
+          <a class="btn outline" href="https://github.com/alhanouf246/backyard-toss-game" target="_blank" rel="noopener">GitHub Repo & Docs</a>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <div class="thumb-box">
+          <svg viewBox="0 0 640 360" role="img" aria-label="Backyard Toss gameplay preview showing the notched-ear tuxedo cat, central bush, dotted trajectory arc, and neighborhood dog">
+            <rect width="640" height="300" fill="#7dd3fc"/>
+            <circle cx="560" cy="55" r="28" fill="#fde047"/>
+            <rect y="300" width="640" height="60" fill="#22c55e"/>
+            <rect x="45" y="260" width="115" height="40" fill="#78350f"/>
+            <circle cx="102" cy="235" r="20" fill="#111827"/>
+            <circle cx="102" cy="208" r="15" fill="#111827"/>
+            <circle cx="320" cy="275" r="38" fill="#15803d"/>
+            <circle cx="535" cy="242" r="22" fill="#d97706"/>
+            <path d="M 122 205 Q 320 60 515 220" stroke="#fbbf24" stroke-width="5" stroke-dasharray="8 8" fill="none"/>
+            <text x="320" y="38" fill="#0f172a" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">THROW 2 OF 3 • SECRET STEP & TRAJECTORY ARC</text>
+          </svg>
+          <div class="thumb-caption">Interactive 2D Gameplay: Dotted physics trajectory arc, secret lateral steps, and central bush obstacle.</div>
+        </div>
+        <div class="thumb-box">
+          <svg viewBox="0 0 640 360" role="img" aria-label="Development pipeline diagram showing GDD, Agent Tasks, One-Shot v1, Playtests, and Final Build">
+            <rect width="640" height="360" fill="#0f172a"/>
+            <rect x="28" y="42" width="584" height="276" rx="12" fill="#1e293b" stroke="#334155"/>
+            <text x="320" y="85" fill="#fbbf24" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">DOCUMENTED ENGINEERING PIPELINE</text>
+            <text x="55" y="130" fill="#38bdf8" font-family="monospace" font-size="14">1. GDD.md          → Rules, 3-turn loop, damage math</text>
+            <text x="55" y="165" fill="#38bdf8" font-family="monospace" font-size="14">2. AGENT_TASKS.md  → 10 testable build milestones</text>
+            <text x="55" y="200" fill="#38bdf8" font-family="monospace" font-size="14">3. index_v1.html   → One-shot playable Canvas MVP</text>
+            <text x="55" y="235" fill="#38bdf8" font-family="monospace" font-size="14">4. PLAYTEST_LOG.md → 4 peer & mobile fix cycles</text>
+            <text x="55" y="270" fill="#22c55e" font-family="monospace" font-size="14">5. index.html      → Deployed GitHub Pages release</text>
+          </svg>
+          <div class="thumb-caption">Build Artifacts: Full GDD, task breakdown, v1 prototype, and 4-cycle playtest log stored in repository.</div>
+        </div>
+      </div>
+
+      <div class="pipeline" aria-label="Development pipeline steps">
+        Pipeline: GDD.md → AGENT_TASKS.md → One-Shot v1 → 4 Playtest & Fix Cycles → Final GitHub Pages Release
+      </div>
+
+      <div class="case-block">
+        <h3>Case Study & Iteration Pipeline</h3>
+        <p><em>Backyard Toss: Tactical Duel</em> is a turn-based 2D trajectory game set in a suburban backyard where a notched-ear tuxedo cat faces off against a neighborhood dog across a central bush. Rather than prompting an AI to generate a random game in one go, I followed a structured engineering pipeline: <strong>GDD → Agent Tasks → One-Shot v1 → Iterative Playtesting → Final Build</strong>. First, I authored <code>GDD.md</code> to define the core three-throw match rule, secret lateral dodge steps (Left, Center, Right), wind physics, and damage scoring (25 DMG body hit, 40 DMG critical hit), then broke the build into ten testable milestones in <code>AGENT_TASKS.md</code>.</p>
+        <p>Using Gemini as my coding partner, I generated a working single-file HTML5 Canvas prototype (<code>index_v1.html</code>) with procedural vector art and Web Audio API sound effects. Across four playtest cycles with a peer and on mobile devices, I identified critical usability issues and guided targeted fixes: replacing a rigid straight aim line with a physics-based dotted trajectory arc, adding a 2-Player Pass-and-Play mode, implementing screen shake and impact particles, and docking the control bar below the canvas so the game plays smoothly on phones in both portrait and landscape orientations.</p>
+
+        <h3>Honest AI vs. Human Attribution</h3>
+        <p>I designed the original concept, character visual identity, tactical hidden-step rules, physics tuning values, and every playtest revision. Gemini generated the HTML/CSS/JavaScript boilerplate, Canvas rendering functions, and Web Audio synthesizer under my direction.</p>
+
+        <h3>What I Would Do Next</h3>
+        <p>Next, I would add selectable backyard weather hazards and unlockable throwable items to deepen strategy across multi-round tournaments.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 2. OTHER AI 101 PROJECTS (3 TOTAL INCLUDING GAME) -->
+  <section id="projects">
+    <h2>Additional AI 101 Projects</h2>
+
+    <!-- Project 2: Coding-Agent Website Redesign -->
+    <article class="card">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Artist Portfolio Website Redesign (Coding-Agent Lab)</h3>
+          <div class="tag-row">
+            <span class="tag">HTML / CSS / JS</span>
+            <span class="tag">Responsive UI</span>
+            <span class="tag">Accessibility & Modal</span>
+          </div>
+        </div>
+        <div class="btn-links">
+          <a class="btn" href="https://alhanouf246.github.io/artist-portfolio-redesign/" target="_blank" rel="noopener">View Live Site</a>
+          <a class="btn outline" href="https://github.com/alhanouf246/artist-portfolio-redesign" target="_blank" rel="noopener">Source Repository</a>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <div class="thumb-box">
+          <svg viewBox="0 0 640 360" role="img" aria-label="Artist Portfolio Redesign interface preview showing gallery filter buttons and responsive artwork cards">
+            <rect width="640" height="360" fill="#1e293b"/>
+            <rect x="40" y="32" width="560" height="44" rx="8" fill="#0f172a"/>
+            <text x="65" y="59" fill="#fbbf24" font-family="sans-serif" font-size="16" font-weight="bold">Artist Gallery Redesign • Category Filters & Modal</text>
+            <rect x="40" y="96" width="172" height="210" rx="10" fill="#334155"/>
+            <rect x="234" y="96" width="172" height="210" rx="10" fill="#334155"/>
+            <rect x="428" y="96" width="172" height="210" rx="10" fill="#334155"/>
+            <text x="126" y="205" fill="#e2e8f0" font-family="sans-serif" font-size="14" text-anchor="middle">Artwork Card 1</text>
+            <text x="320" y="205" fill="#e2e8f0" font-family="sans-serif" font-size="14" text-anchor="middle">Artwork Card 2</text>
+            <text x="514" y="205" fill="#e2e8f0" font-family="sans-serif" font-size="14" text-anchor="middle">Artwork Card 3</text>
+          </svg>
+          <div class="thumb-caption">Modular front-end architecture separating index.html, styles.css, and app.js with interactive modals.</div>
+        </div>
+      </div>
+
+      <div class="case-block">
+        <h3>Project Case Study</h3>
+        <p>For this coding-agent web redesign lab, I transformed a static artist showcase into an interactive, accessible multi-file web application (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>). Starting from a structured specification in <code>TASK.md</code>, I directed an AI coding agent to implement dynamic category filtering, keyboard-accessible detail modals, and mobile-first grid responsiveness. I verified every interaction using a documented test log (<code>TEST_LOG.md</code>), catching and fixing focus-trap and mobile spacing issues before deployment.</p>
+
+        <h3>Honest AI Use</h3>
+        <p>I defined the visual hierarchy, user acceptance tasks, and accessibility test cases, and audited all generated code. The AI coding agent drafted the CSS grid layout and JavaScript modal event listeners, which I reviewed and refined.</p>
+
+        <h3>What I Would Do Next</h3>
+        <p>I would connect the gallery to a lightweight JSON data file so new artwork entries can be added without editing HTML markup.</p>
+      </div>
+    </article>
+
+    <!-- Project 3: Thematic Event Space Design & Coordination -->
+    <article class="card">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Thematic Event Space Design & Visual Production</h3>
+          <div class="tag-row">
+            <span class="tag">Generative Art</span>
+            <span class="tag">Canva Print Design</span>
+            <span class="tag">Spatial Layout Verification</span>
+          </div>
+        </div>
+        <div class="btn-links">
+          <a class="btn outline" href="#about">Methodology & Verification</a>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <div class="thumb-box">
+          <svg viewBox="0 0 640 360" role="img" aria-label="Event space layout blueprint showing custom backdrop dimensions, table zones, and print verification checkpoints">
+            <rect width="640" height="360" fill="#1e293b"/>
+            <rect x="50" y="40" width="540" height="280" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-dasharray="6 6"/>
+            <rect x="90" y="75" width="210" height="110" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+            <text x="195" y="135" fill="#fbbf24" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Verified Print Backdrop</text>
+            <rect x="340" y="75" width="210" height="110" rx="8" fill="#1e293b" stroke="#22c55e"/>
+            <text x="445" y="135" fill="#22c55e" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Guest Seating & Staging</text>
+            <text x="320" y="255" fill="#cbd5e1" font-family="sans-serif" font-size="14" text-anchor="middle">Physical Dimension Audit → Zero Print Waste</text>
+          </svg>
+          <div class="thumb-caption">Spatial planning workflow pairing AI-assisted visual assets with physical measurement verification.</div>
+        </div>
+      </div>
+
+      <div class="case-block">
+        <h3>Project Case Study</h3>
+        <p>In this end-to-end event production project, I conceptualized, designed, and staged a cohesive themed celebration space. Using generative AI ideation alongside Canva's layout tools, I created custom banners, table signage, and visual motifs tailored to the venue's palette. Before sending any files to print, I physically measured every wall, table, and framing zone—catching and correcting scale mismatches that would have caused cropped graphics on site. As a result, full venue installation finished hours ahead of schedule.</p>
+
+        <h3>Honest AI Use</h3>
+        <p>Generative AI tools were used strictly for early mood-board exploration and custom decorative element concepts. All typography, print sizing, physical measurements, vendor coordination, and on-site staging were executed manually by me.</p>
+
+        <h3>What I Would Do Next</h3>
+        <p>I would build an interactive 3D room preview using WebGL or Cesium to let hosts walk through spatial layouts virtually before printing.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. ABOUT & RESPONSIBLE AI USE STATEMENT (100-150 WORDS) -->
+  <section id="about">
+    <h2>About Me & Responsible AI Use</h2>
+    <div class="card">
+      <p style="color: var(--muted);">
+        I am Alhanouf Turki Gazzaz, a first-year Computer Science student at Alvernia University (Class of 2030) focused on game development, spatial layout design, and applied artificial intelligence. My workflow combines structured human planning with generative AI tools to build interactive web experiences and visual projects. I use AI responsibly by treating it as a collaborative assistant rather than an autopilot: I always write my own specifications first, verify every generated output through hands-on testing, inspect code for edge cases and mobile accessibility, and transparently credit AI contributions alongside my own design decisions. I never submit unverified AI outputs or include private personal data in prompts.
       </p>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Core Skills</h2>
-      <div class="skills-grid">
-        <span class="skill-tag">Canva Design</span>
-        <span class="skill-tag">Generative AI Exploration</span>
-        <span class="skill-tag">Spatial Layout & Staging</span>
-        <span class="skill-tag">Measurement & Quality Verification</span>
-        <span class="skill-tag">Time Management</span>
-      </div>
-    </section>
-
-    <section aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Featured Project & Practical Experience</h2>
-      <span class="status-badge">Status: Completed (Event Production)</span>
-      <p><strong>Thematic Event Space Design & Coordination</strong></p>
-      <ul>
-        <li>Conceptualized and produced custom graphic materials using Canva.</li>
-        <li>Generated custom digital art assets for the host utilizing generative AI tools.</li>
-        <li>Identified and corrected physical measurement errors prior to final print production.</li>
-        <li>Executed total venue setup hours ahead of schedule, receiving high praise from attendees.</li>
+  <!-- 4. RESUME BULLETS -->
+  <section id="resume">
+    <h2>Resume Highlights (AI & Software Development)</h2>
+    <div class="card">
+      <ul class="bullets">
+        <li><strong>Designed and deployed</strong> <em>Backyard Toss: Tactical Duel</em>, a responsive 2D HTML5 Canvas browser game featuring custom vector art, projectile wind physics, and Web Audio synthesis, published via GitHub Pages.</li>
+        <li><strong>Engineered a structured AI development workflow</strong> (<code>GDD.md</code> → <code>AGENT_TASKS.md</code> → iterative playtesting), translating four rounds of user feedback into trajectory prediction arcs, 2-player pass-and-play mechanics, and mobile-responsive touch controls.</li>
+        <li><strong>Architected and audited</strong> an accessible multi-file artist portfolio web application using AI coding agents, verifying keyboard modal navigation and responsive CSS layouts against documented test cases.</li>
+        <li><strong>Produced and verified</strong> custom event environments and visual collateral using generative AI and Canva, catching physical layout measurement discrepancies prior to print production.</li>
       </ul>
-      
-      <div style="margin-top: 16px;">
-        <span class="status-badge" style="background-color: #475569;">Status: Upcoming / Planned</span>
-        <p><strong>First Playable Game / Map Prototype</strong></p>
-        <p style="font-size: 0.95rem; color: var(--text-muted);">
-          Currently defining toolchains to construct a prototype map/game environment integrating simple AI behaviors.
-        </p>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <footer>
-      <p>© 2026 Alhanouf Turki Gazzaz. Built for AI 101 Lab 3.</p>
-    </footer>
-  </main>
+  <!-- 5. FINAL REFLECTION (300-400 WORDS) -->
+  <section id="reflection">
+    <h2>Final Semester Reflection: How My Use of AI Evolved</h2>
+    <div class="card reflection-text">
+      <p>At the beginning of this semester in AI 101, I treated artificial intelligence like a vending machine: I would type a broad request, accept whatever output appeared first, and hope it worked. Through building and shipping multiple projects—from my initial Lab 3 portfolio to my artist website redesign and my final 2D browser game, <em>Backyard Toss: Tactical Duel</em>—my approach shifted completely from passive prompting to structured engineering leadership.</p>
+      <p>The biggest turning point was learning to separate human design from AI execution. Before asking Gemini to write a single line of game code, I wrote a formal Game Design Document (<code>GDD.md</code>) and a ten-step milestone checklist (<code>AGENT_TASKS.md</code>). Giving the AI clear constraints—exact physics constants, a three-turn hidden movement loop, and zero external asset dependencies—produced a working one-shot prototype (<code>index_v1.html</code>) in minutes instead of a broken, unfocused script.</p>
+      <p>However, this semester also taught me why human verification is irreplaceable, especially when AI makes confident mistakes. During my game development, AI got two major things wrong that I caught through real-world testing. First, in <code>index_v1.html</code>, the AI drew a short straight aiming line that ignored gravity and wind, making it nearly impossible for my playtester to judge shots over the central bush. Second, when I deployed the updated game and tested it on my iPhone, the AI had pinned the control bar inside the canvas overlay, clipping the throw button in landscape mode and forcing me to rotate my phone mid-turn. By diagnosing both root causes myself and directing targeted fixes—adding a physics-based dotted trajectory arc and docking the control bar in a responsive flex container below the canvas—I turned flawed AI output into a genuinely playable cross-platform game.</p>
+      <p>Moving forward in my Computer Science degree, I will continue using AI as a force multiplier for rapid prototyping and debugging, while keeping ownership of architecture, testing, ethics, and user experience.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Alhanouf Turki Gazzaz • Alvernia University • Built & Verified with Transparent AI Attribution
+</footer>
 
 </body>
 </html>
